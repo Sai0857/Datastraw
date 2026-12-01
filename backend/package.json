@@ -1,0 +1,48 @@
+{
+  "name": "datastraw-workforce-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DataStraw Workforce REST API, Scheduling Engine, and AI Assistant",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:local": "node scripts/local-db.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:init": "node scripts/run-with-db.js npx prisma migrate dev --name init_workforce_schema",
+    "db:migrate:local": "node scripts/run-with-db.js npx prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:push:local": "node scripts/run-with-db.js npx prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:seed:local": "node scripts/run-with-db.js node prisma/seed.js",
+    "db:with": "node scripts/run-with-db.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "test:local": "node scripts/run-with-db.js node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@prisma/client": "^6.5.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "datastraw-workforce": "file:..",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^6.10.0",
+    "pdfkit": "^0.21.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "embedded-postgres": "19.0.0-beta.20",
+    "prisma": "^6.5.0",
+    "supertest": "^7.0.0"
+  }
+}
